@@ -1,0 +1,50 @@
+Python Best Practices — Personal Notes
+=======================================
+
+1. Use virtual environments for every project
+   Always create a venv (python -m venv .venv) or use a tool like uv.
+   Never install packages into the global Python installation.
+
+2. Pin dependencies
+   Use requirements.txt with pinned versions for reproducibility.
+   For libraries, pin with ~= (compatible release) rather than ==.
+
+3. Type hints everywhere
+   Add type hints to function signatures. Use mypy or pyright for static checking.
+   Start with function parameters and return types before adding them to variables.
+
+4. Prefer dataclasses and Pydantic over plain dicts
+   Structured data should live in a dataclass or Pydantic model.
+   This gives you free validation, serialization, and IDE completion.
+
+5. Use pathlib instead of os.path
+   pathlib.Path is more readable and composable than os.path string operations.
+   Example: Path("data") / "file.txt" instead of os.path.join("data", "file.txt")
+
+6. Context managers for resources
+   Always use `with` for files, database connections, and network sockets.
+   Implement __enter__ / __exit__ (or contextlib.contextmanager) for your own resources.
+
+7. Logging over print
+   Use the logging module instead of print for anything beyond quick scripts.
+   Configure a root logger at startup with level, format, and handlers.
+
+8. f-strings for string formatting
+   Prefer f"Hello {name}" over "Hello %s" % name or "Hello {}".format(name).
+   Use = inside f-strings for quick debugging: f"{value=}".
+
+9. List comprehensions vs generator expressions
+   Use list comprehensions when you need a list. Use generator expressions when
+   you only iterate once — they use less memory (sum(x*x for x in range(1000))).
+
+10. Keep functions small and focused
+    A function should do one thing. If you need a comment to explain what a block
+    inside a function does, extract it into a named helper function.
+
+11. Avoid mutable default arguments
+    Never write def foo(items=[]) — the list is shared across all calls.
+    Use def foo(items=None) and set items = items or [] inside the function.
+
+12. Write tests alongside the code
+    Use pytest. Aim for at least one test per public function.
+    Use fixtures for repeated setup and parametrize for table-driven tests.
